@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BioTime Proxy Test</title>
+</head>
+<body>
+    <h1>BioTime Proxy Connection Test</h1>
+    <button onclick="testProxy()">Test Proxy Connection</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testProxy() {
+            const resultEl = document.getElementById('result');
+            resultEl.textContent = 'Testing connection to http://localhost:3120...\n';
+
+            try {
+                const response = await fetch('http://localhost:3120/jwt-api-token-auth/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: 'admin',
+                        password: 'admin'
+                    })
+                });
+
+                resultEl.textContent += `Status: ${response.status}\n`;
+                const data = await response.json();
+                resultEl.textContent += `Response: ${JSON.stringify(data, null, 2)}\n`;
+                resultEl.textContent += '\n✅ Proxy is working!';
+            } catch (error) {
+                resultEl.textContent += `❌ Error: ${error.message}\n`;
+                resultEl.textContent += '\nPossible causes:\n';
+                resultEl.textContent += '1. Proxy not running (run: npm start in biotime-proxy)\n';
+                resultEl.textContent += '2. Ad blocker blocking request (disable uBlock, AdBlock, etc.)\n';
+                resultEl.textContent += '3. Browser extension blocking localhost\n';
+                resultEl.textContent += '4. Check browser console for more details\n';
+            }
+        }
+    </script>
+</body>
+</html>
